@@ -46,6 +46,18 @@ export const WORD_BANKS: WordBank[] = [
     index: "index-cet4.json",
     note: "3,849 词 · 一词一画 · 英美发音",
   },
+  {
+    id: "cet6",
+    name: "六级词库",
+    datasetId: "word-atlas-cet6",
+    exam: "六级",
+    contextLabel: "六级语境",
+    tagline: "一词一画，点亮六级",
+    sourceNote: "六级词汇",
+    count: 5407,
+    index: "index-cet6.json",
+    note: "5,407 词 · 一词一画 · 英美发音",
+  },
 ];
 
 const BANK_KEY = "word-atlas:bank";
