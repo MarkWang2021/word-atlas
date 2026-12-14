@@ -26,6 +26,7 @@ import {
   useState,
 } from "react";
 import { useAtlas } from "../atlas/context";
+import { bankForDataset } from "../banks";
 import type { WordRef } from "../atlas/types";
 import {
   AudioPlaylist,
@@ -288,7 +289,7 @@ export function AtlasPage({
           </h1>
           <p className="lede">
             {atlas.examples.toLocaleString()} 条原创例句 · 英美发音 · 按难度和{" "}
-            {atlas.topics.length} 个雅思话题整理
+            {atlas.topics.length} 个{bankForDataset(atlas.id).exam}话题整理
           </p>
         </div>
         <label className="search">

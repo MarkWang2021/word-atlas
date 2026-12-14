@@ -398,7 +398,7 @@ export function Galaxy({
         </button>
         <button
           className="icon-btn"
-          onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n, () => engine.current?.renderNow())}
+          onClick={() => canvas.current && shareGalaxy(canvas.current, lit, layout.n, () => engine.current?.renderNow(), atlas.id)}
           aria-label="分享我的星图"
         >
           <Share2 size={17} />

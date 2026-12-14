@@ -6,7 +6,7 @@ export type Accent = "uk" | "us";
  * remaining senses, `pos zh` joined with `|`, so Chinese search can reach past
  * the headword's first meaning. Absent on single-sense rows and old datasets.
  */
-export type IndexRow = [string, string, string, string, number, number, number, string?];
+export type IndexRow = [string, string, string, string, number, number, number, string?, number?];
 
 export interface Sense {
   pos: string;
@@ -55,6 +55,8 @@ export interface WordRef {
   media: number;
   /** Position in the learning path. */
   order: number;
+  /** Position in the full dataset, for entry-chunk lookup in subset banks. */
+  chunkOrder?: number;
 }
 
 export interface Atlas {

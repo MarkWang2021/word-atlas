@@ -17,7 +17,7 @@
 
 <br>
 
-**词光 iOS 原生 App 已上架 App Store**：3D Metal 词光星图 · 7,298 词一词一画 · 原版书与 AI 雅思口语写作 · 支持导入网页版进度<br>[App Store 免费下载](https://apps.apple.com/app/id6827459612)　/　[**领取 3 天 Pro 官方体验码 `WORDATLAS3`**](https://apps.apple.com/redeem?ctx=offercodes&id=6827459612&code=WORDATLAS3)　/　[简体中文](https://api.billswise.cn/app/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[English](https://api.billswise.cn/app/en/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
+**词光 iOS 原生 App 已上架 App Store**：3D Metal 词光星图 · 7,298 词一词一画 · 原版书与 AI 雅思口语写作 · 支持导入网页版进度<br>[App Store 免费下载](https://apps.apple.com/app/id6827459612)　/　[简体中文](https://api.billswise.cn/app/)　/　[繁體中文](https://api.billswise.cn/app/tw/)　/　[English](https://api.billswise.cn/app/en/)　/　[日本語](https://api.billswise.cn/app/ja/)　/　[한국어](https://api.billswise.cn/app/ko/)
 
 [![关注 @yangleiocx3](https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E6%88%91-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
 
@@ -215,3 +215,17 @@ b2_environment = [w for w in words if w["cefr"] == "B2" and w["topic"] == "envir
 由 [@designfuchen](https://github.com/designfuchen) 制作。产品进展与制作过程见 [X · @yangleiocx3](https://x.com/yangleiocx3)。
 
 如果词光对你有用，欢迎 Star，或把它分享给正在学英语的朋友。
+
+---
+
+## 四六级版（本 fork 新增）
+
+本仓库是 [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas) 的 fork。原版只有雅思词库，本 fork 新增国内大学英语四级、六级词库：
+
+- **四级词库已完成**：3,849 词。原版雅思词库已覆盖其中 3,310 词，缺的 539 词按原版规格整套补齐（英美音标、中英释义、双例句带翻译、搭配、词族、近反义词、同风格插画、英美发音与例句朗读）。
+- **六级词库进行中**：共 5,407 词，还缺 763 词，正在分批补齐，补完后上线。
+- 首页可选择词库（雅思 / 四级），学习进度按词库分开保存。
+
+在线使用（免费、不用注册）：https://words.lovie.me/
+
+词表来源：四六级词目清单取自 [ECDICT](https://github.com/skywind3000/ECDICT)（MIT License，Copyright (c) 2025 Linwei）的 cet4 / cet6 标签；新增词条内容为本 fork 自制。代码遵循 MIT 协议，词库内容遵循 CC BY 4.0，署名 Word Atlas contributors（词光）。原版作者署名与 LICENSE 保持不变。

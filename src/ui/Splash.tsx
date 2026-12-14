@@ -83,7 +83,7 @@ function targets(w: number, h: number, count: number) {
   return { pts, cy: cy + R, wordTop: cy + R + zh * 1.3 };
 }
 
-export function Splash({ onDone }: { onDone: () => void }) {
+export function Splash({ onDone, exam = "雅思" }: { onDone: () => void; exam?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<"gather" | "ready" | "open">("gather");
   const opening = useRef(false);
@@ -229,7 +229,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`splash is-${phase} ${reduce ? "is-reduced" : ""}`} onClick={() => open()} role="dialog" aria-label="欢迎打开雅思大门，点击进入">
+    <div className={`splash is-${phase} ${reduce ? "is-reduced" : ""}`} onClick={() => open()} role="dialog" aria-label={`欢迎打开${exam}大门，点击进入`}>
       <div className="door door-l" />
       <div className="door door-r" />
       <div className="splash-light" />
@@ -241,7 +241,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
         </div>
       )}
       <div className="splash-copy">
-        <p className="splash-tag">欢迎打开雅思大门</p>
+        <p className="splash-tag">欢迎打开{exam}大门</p>
         <p className="splash-hint">
           <span className="splash-key" />
           点击开启 · 按任意键

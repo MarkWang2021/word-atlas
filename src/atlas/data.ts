@@ -26,8 +26,8 @@ interface IndexFile {
   words: IndexRow[];
 }
 
-export async function loadOpenAtlas(): Promise<Atlas> {
-  const res = await fetch(url("index.json"));
+export async function loadOpenAtlas(indexFile = "index.json"): Promise<Atlas> {
+  const res = await fetch(url(indexFile));
   if (!res.ok) throw new Error(`词库索引加载失败（${res.status}）`);
   const idx = (await res.json()) as IndexFile;
   const words: WordRef[] = idx.words.map((r, order) => ({
@@ -40,6 +40,7 @@ export async function loadOpenAtlas(): Promise<Atlas> {
     topic: r[5],
     media: r[6],
     order,
+    chunkOrder: typeof r[8] === "number" ? r[8] : order,
   }));
   const byId = new Map(words.map((w) => [w.id, w]));
   const byWord = indexByWord(words);
@@ -82,7 +83,7 @@ export async function loadOpenAtlas(): Promise<Atlas> {
       if (hit) return hit;
       const ref = byId.get(id);
       if (!ref) throw new Error(`没有找到词条 ${id}`);
-      await loadChunk(Math.floor(ref.order / idx.chunk));
+      await loadChunk(Math.floor((ref.chunkOrder ?? ref.order) / idx.chunk));
       const e = cache.get(id);
       if (!e) throw new Error(`没有找到词条 ${id}`);
       return e;

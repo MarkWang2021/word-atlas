@@ -1,9 +1,10 @@
 import { BookOpen, ChevronLeft, ChevronRight, Compass, Github, Keyboard, Moon, Search, Sun, User } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
-import { loadOpenAtlas, loadPrivateAtlas } from "./atlas/data";
+import { loadOpenAtlas } from "./atlas/data";
 import type { Atlas } from "./atlas/types";
 import { REPO_URL } from "./config";
+import { WORD_BANKS, savedBank, saveBank, type WordBank } from "./banks";
 import { closeWord, currentLocation, go, openWord, useLocation, type Route } from "./lib/router";
 import { Today } from "./pages/Today";
 import { cue } from "./lib/sound";
@@ -45,29 +46,57 @@ function useTheme() {
 
 export default function App() {
   const [atlas, setAtlas] = useState<Atlas | null>(null);
-  const [open, setOpen] = useState<Atlas | null>(null);
-  const [priv, setPriv] = useState<Atlas | null>(null);
+  const [bank, setBank] = useState<WordBank | null>(() => savedBank());
   const [error, setError] = useState<string | null>(null);
-  const dataset = useStore((s) => s.settings.dataset);
   useTheme();
 
   useEffect(() => {
-    loadOpenAtlas().then(
+    if (!bank) return;
+    let live = true;
+    setAtlas(null);
+    loadOpenAtlas(bank.index).then(
       (a) => {
-        setOpen(a);
-        if (import.meta.env.DEV) loadPrivateAtlas(a).then(setPriv, () => null);
+        if (!live) return;
+        store.useDataset(a.id);
+        setAtlas(a);
       },
-      (e: Error) => setError(e.message),
+      (e: Error) => live && setError(e.message),
     );
-  }, []);
+    return () => {
+      live = false;
+    };
+  }, [bank]);
 
-  useEffect(() => {
-    const next = dataset === "private" && priv ? priv : open;
-    if (next && next !== atlas) {
-      store.useDataset(next.id);
-      setAtlas(next);
-    }
-  }, [dataset, open, priv, atlas]);
+  const pickBank = (b: WordBank) => {
+    saveBank(b);
+    setError(null);
+    setBank(b);
+  };
+
+  if (!bank)
+    return (
+      <div className="boot bank-picker">
+        <Logo />
+        <p>选一个词库开始背词，进度存在自己设备上，不用注册。</p>
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
+          {WORD_BANKS.map((b) => (
+            <button
+              key={b.id}
+              className="btn btn-primary"
+              style={{ padding: "18px 28px", fontSize: 18, lineHeight: 1.5 }}
+              onClick={() => pickBank(b)}
+            >
+              {b.name}
+              <br />
+              <span style={{ fontSize: 13, fontWeight: 400 }}>{b.note}</span>
+            </button>
+          ))}
+        </div>
+        <p style={{ fontSize: 12, opacity: 0.7 }}>
+          词库内容 CC BY 4.0，署名 Word Atlas contributors（词光）
+        </p>
+      </div>
+    );
 
   if (error)
     return (
@@ -88,12 +117,12 @@ export default function App() {
     );
   return (
     <AtlasContext.Provider value={atlas}>
-      <Shell privateAvailable={!!priv} />
+      <Shell bank={bank} onPickBank={pickBank} />
     </AtlasContext.Provider>
   );
 }
 
-function Shell({ privateAvailable }: { privateAvailable: boolean }) {
+function Shell({ bank, onPickBank }: { bank: WordBank; onPickBank: (b: WordBank) => void }) {
   const { route, word } = useLocation();
   const onboarded = useStore((s) => s.settings.onboarded);
   const theme = useStore((s) => s.settings.theme);
@@ -138,6 +167,21 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
             ))}
           </nav>
           <div className="topbar-tools">
+            <select
+              aria-label="切换词库"
+              value={bank.id}
+              onChange={(e) => {
+                const b = WORD_BANKS.find((x) => x.id === e.target.value);
+                if (b) onPickBank(b);
+              }}
+              style={{ padding: "6px 8px", borderRadius: 8 }}
+            >
+              {WORD_BANKS.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
             <button className="search-pill" onClick={() => setPalette(true)} aria-label="搜索单词">
               <Search size={17} />
               <span>搜索单词</span>
@@ -166,7 +210,7 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
           {route.page === "atlas" && <AtlasPage route={route} />}
           {route.page === "learn" && <Learn />}
           {route.page === "practice" && <Practice />}
-          {route.page === "me" && <Me privateAvailable={privateAvailable} />}
+          {route.page === "me" && <Me privateAvailable={false} />}
           {route.page === "about" && <About />}
         </Suspense>
       </main>
@@ -175,7 +219,7 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
         <footer className="footer">
           <Logo compact />
           <p>
-            一词一画，点亮雅思 · 免费开源 ·{" "}
+            一词一画，雅思与四级词汇 · 免费开源 ·{" "}
             <a href={REPO_URL} target="_blank" rel="noreferrer">
               GitHub
             </a>{" "}
@@ -204,7 +248,7 @@ function Shell({ privateAvailable }: { privateAvailable: boolean }) {
       )}
       {splash && (
         <Suspense fallback={null}>
-          <Splash onDone={() => setSplash(false)} />
+          <Splash onDone={() => setSplash(false)} exam={bank.exam} />
         </Suspense>
       )}
       <Toasts />

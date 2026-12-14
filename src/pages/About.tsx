@@ -1,20 +1,22 @@
 import { ArrowUpRight, Database, Github, Heart } from "lucide-react";
 import { useAtlas } from "../atlas/context";
+import { bankForDataset } from "../banks";
 import { REPO_URL } from "../config";
 
 const BASE = import.meta.env.BASE_URL;
 
 export function About() {
   const atlas = useAtlas();
+  const bank = bankForDataset(atlas.id);
   return (
     <div className="page about">
       <header className="about-hero">
         <img src={`${BASE}brand/og.webp`} alt="" />
         <div>
           <p className="eyebrow">关于词光</p>
-          <h1 className="display">一词一画，点亮雅思。</h1>
+          <h1 className="display">{bank.tagline}。</h1>
           <p className="lede">
-            词光把雅思阅读 8000 词整理成 {atlas.count.toLocaleString()} 个词条。每个词一幅原创插画，一句日常例句，一句雅思例句，配英美发音、常用搭配和易混提示。学会一个，就在你的星图上点亮一颗星。
+            词光把{bank.sourceNote}整理成 {atlas.count.toLocaleString()} 个词条。每个词一幅原创插画，一句日常例句，一句{bank.exam}例句，配英美发音、常用搭配和易混提示。学会一个，就在你的星图上点亮一颗星。
           </p>
           <p className="lede">它免费、开源、无需注册。代码用 MIT，词库用 CC BY 4.0，谁都可以拿去用。</p>
           <div className="about-actions">
@@ -92,7 +94,7 @@ export function About() {
           <p className="muted">
             释义、例句、搭配和提示由大语言模型按统一的词典规范重新撰写；插画由图像模型按统一画风逐词绘制；发音和朗读由 ElevenLabs 合成（已有音频使用英音 Alice / 美音 Sarah，2026 年起新增与更新音频使用替代声线英音 Alicia / 美音 Talia）。所有内容都经过结构和一致性的自动校验，但没有逐条人工审校。看到错的地方，欢迎在 GitHub 提 Issue，或者直接改数据提 PR。
           </p>
-          <p className="muted">词光不是官方雅思词表，也不承诺提分。它只想把背单词这件事，做得好看一点、扎实一点。</p>
+          <p className="muted">词光不是官方{bank.exam}词表，也不承诺提分。它只想把背单词这件事，做得好看一点、扎实一点。</p>
         </section>
 
         <section className="panel">

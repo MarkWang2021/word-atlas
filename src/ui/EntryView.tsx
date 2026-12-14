@@ -8,6 +8,7 @@ import {
 import { useEffect } from "react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
+import { bankForDataset } from "../banks";
 import { splitHighlight, splitPair } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { isKnown, toggleBookmark, toggleKnown, useStore } from "../store/store";
@@ -18,7 +19,6 @@ import { toast } from "./Toast";
 import { openWord } from "../lib/router";
 import { InteractiveSentence } from "./WordLookup";
 
-const DEFAULT_TITLE = "词光 Word Atlas · 一词一画，点亮雅思";
 
 export function Highlight({ text, word }: { text: string; word: string }) {
   const parts = splitHighlight(text, word);
@@ -82,6 +82,7 @@ export function EntryView({
   eager?: boolean;
 }) {
   const atlas = useAtlas();
+  const bank = bankForDataset(atlas.id);
   const ref = atlas.byId.get(entry.id);
   const card = useStore((s) => s.progress.cards[entry.id]);
   const saved = useStore((s) => s.progress.bookmarks.includes(entry.id));
@@ -95,7 +96,7 @@ export function EntryView({
       ? `${entry.w} (${firstZh}) · 词光 Word Atlas`
       : `${entry.w} · 词光 Word Atlas`;
     return () => {
-      document.title = DEFAULT_TITLE;
+      document.title = `词光 Word Atlas · ${bank.tagline}`;
     };
   }, [mode, entry.w, firstZh]);
 
@@ -236,7 +237,7 @@ export function EntryView({
                 <li key={i}>
                   {entry.ex.length > 1 && (
                     <span className={`ex-tag ${i ? "is-ielts" : ""}`}>
-                      {i ? "雅思语境" : "日常"}
+                      {i ? bank.contextLabel : "日常"}
                     </span>
                   )}
                   <p className="ex-en" lang="en">

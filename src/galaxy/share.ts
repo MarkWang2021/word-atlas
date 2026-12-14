@@ -1,4 +1,5 @@
 import { toast } from "../ui/Toast";
+import { bankForDataset } from "../banks";
 import { shareOrDownloadPng } from "../ui/share";
 
 const SERIF =
@@ -12,7 +13,9 @@ export async function shareGalaxy(
   lit: number,
   total: number,
   renderFrame?: () => void,
+  datasetId = "",
 ) {
+  const bank = bankForDataset(datasetId);
   try {
     const W = 1080;
     const H = 1350;
@@ -56,7 +59,7 @@ export async function shareGalaxy(
     g.font = `400 28px ${SANS}`;
     g.fillStyle = "rgba(243,236,223,.6)";
     g.fillText(
-      `共 ${total.toLocaleString()} 个雅思词 · 每学会一个，就点亮一颗`,
+      `共 ${total.toLocaleString()} 个${bank.exam}词 · 每学会一个，就点亮一颗`,
       pad,
       1248,
     );
@@ -67,7 +70,7 @@ export async function shareGalaxy(
     g.fillText("词光 · Word Atlas", pad, H - 26);
     g.font = `400 24px ${SANS}`;
     g.fillStyle = "rgba(243,236,223,.55)";
-    const tag = "一词一画，点亮雅思";
+    const tag = bank.tagline;
     g.fillText(tag, W - pad - g.measureText(tag).width, H - 28);
     const blob = await new Promise<Blob | null>((r) =>
       c.toBlob(r, "image/png"),
